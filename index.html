@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>¡Oye tú! — Regalo especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0e2239;
+      --navy-2: #173454;
+      --cream: #fbf6ea;
+      --gold: #e6c675;
+      --gold-soft: rgba(230, 198, 117, .35);
+      --rose: #d96b6b;
+      --muted: rgba(251, 246, 234, .82);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(217, 107, 107, .16), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(230, 198, 117, .18), transparent 45%),
+        linear-gradient(180deg, #1b3c61 0%, var(--navy) 100%);
+      color: var(--cream);
+      font-family: "Quicksand", system-ui, sans-serif;
+    }
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      min-height: 740px;
+      background: linear-gradient(180deg, var(--navy-2) 0%, #102742 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 32px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, .52), inset 0 0 0 1px rgba(251, 246, 234, .08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-btn {
+      width: auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(251, 246, 234, .12);
+      color: var(--cream);
+      border: 1px solid rgba(251, 246, 234, .22);
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .18s ease, transform .15s ease;
+    }
+    .back-btn:hover { background: rgba(230, 198, 117, .22); border-color: var(--gold); }
+    .back-btn[disabled] { opacity: 0; pointer-events: none; }
+    .progress-wrap {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(251, 246, 234, .14);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), #fff1be);
+      transition: width .45s cubic-bezier(.22, 1, .36, 1);
+    }
+    .view {
+      margin-top: 12px;
+      animation: cozyIn .35s ease;
+      position: relative;
+    }
+    @keyframes cozyIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tag {
+      display: inline-block;
+      font-family: "Caveat", cursive;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    h1, h2 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.44rem; }
+    h2 { font-size: 1.36rem; }
+    p { margin: 0 0 12px; color: var(--muted); line-height: 1.5; font-size: .96rem; }
+
+    .duo-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .photo-card {
+      background: var(--cream);
+      color: var(--navy);
+      padding: 6px 6px 10px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .28);
+      text-align: center;
+    }
+    .photo-card:first-child { transform: rotate(-2deg); }
+    .photo-card:last-child { transform: rotate(2deg); }
+    .photo-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .photo-card img.pos-sugar { object-position: 50% 12%; }
+    .photo-card img.pos-grinch { object-position: 50% 20%; }
+    .photo-card span {
+      display: block;
+      font-family: "Caveat", cursive;
+      font-size: 1.15rem;
+      margin-top: 6px;
+    }
+
+    /* Encuadre vertical ajustado para couple.jpeg sin bordes laterales gigantes */
+    .couple-frame {
+      width: fit-content;
+      max-width: 100%;
+      margin: 10px auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .3);
+    }
+    .couple-frame img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 330px;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .video-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-soft);
+      background: #081524;
+      margin: 14px 0 6px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .3);
+    }
+    .video-frame video {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      display: block;
+    }
+
+    .slideshow-box {
+      position: relative;
+      min-height: 225px;
+      border-radius: 18px;
+      border: 1.5px dashed var(--gold-soft);
+      background: rgba(0, 0, 0, .24);
+      margin: 10px 0 14px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+    .slide-img {
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: 12px;
+      opacity: 0;
+      transform: scale(.97);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .slide-img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(14, 34, 57, .86);
+      color: var(--cream);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      border: 1px solid var(--gold-soft);
+    }
+    .replay-link {
+      background: transparent;
+      color: var(--gold);
+      font-size: .82rem;
+      padding: 4px 8px;
+      text-decoration: underline;
+      width: auto;
+    }
+
+    .options { display: grid; gap: 10px; margin-top: 8px; }
+
+    /* Gato pasaporte abajo, grande y asomando desde la derecha */
+    .cat-below-right {
+      margin: 16px 0 0 auto;
+      width: min(230px, 72%);
+      margin-right: -30px;
+      background: var(--cream);
+      padding: 7px 7px 7px 9px;
+      border-radius: 18px 0 0 18px;
+      border: 2px solid var(--gold);
+      border-right: 0;
+      box-shadow: -10px 14px 28px rgba(0, 0, 0, .38);
+      transform: rotate(-2deg);
+      animation: catSlideRight .48s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes catSlideRight {
+      from { opacity: 0; transform: translateX(42px) rotate(2deg); }
+      to { opacity: 1; transform: translateX(0) rotate(-2deg); }
+    }
+    .cat-below-right img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: .98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .16s ease, background .18s ease, border-color .18s ease;
+    }
+    .opt {
+      background: rgba(251, 246, 234, .08);
+      color: var(--cream);
+      border: 1px solid rgba(251, 246, 234, .2);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .opt:hover, .opt:active {
+      background: rgba(230, 198, 117, .18);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .opt.selected {
+      border-color: var(--gold);
+      background: rgba(230, 198, 117, .22);
+    }
+    .primary {
+      background: linear-gradient(180deg, #f0d68e, var(--gold));
+      color: var(--navy);
+      box-shadow: 0 10px 24px rgba(230, 198, 117, .24);
+    }
+    .feedback {
+      min-height: 24px;
+      font-size: .9rem;
+      color: #f6dc96;
+      text-align: center;
+    }
+
+    .ticket {
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 18px;
+      padding: 14px;
+      border: 2px dashed rgba(14, 34, 57, .28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+    }
+    .ticket img {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: block;
+      background: #efe8d8;
+    }
+    .ticket strong { font-family: "Fraunces", serif; font-size: 1.18rem; display: block; }
+    .ticket p { color: rgba(14, 34, 57, .78); margin: 4px 0 0; font-size: .88rem; }
+
+    .arena {
+      position: relative;
+      min-height: 185px;
+      border-radius: 20px;
+      background: rgba(251, 246, 234, .06);
+      border: 1px solid var(--gold-soft);
+      padding: 16px;
+      overflow: hidden;
+    }
+    #noBtn {
+      position: absolute;
+      width: auto;
+      min-width: 98px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(251, 246, 234, .18);
+      color: var(--cream);
+      border: 1px solid rgba(251, 246, 234, .28);
+      right: 16px;
+      bottom: 16px;
+      touch-action: none;
+    }
+    .postal-wrap {
+      display: none;
+      animation: reveal .5s cubic-bezier(.22, 1, .36, 1);
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: scale(.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .postal {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .4);
+      display: block;
+    }
+    .meta {
+      margin-top: 10px;
+      text-align: center;
+      font-size: .84rem;
+      letter-spacing: .06em;
+      color: var(--gold);
+    }
+    .shake { animation: shake .28s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    canvas.confetti {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="confetti" id="confetti"></canvas>
+  <main class="phone">
+    <div>
+      <div class="topbar">
+        <button class="back-btn" id="backBtn" onclick="back()">← Atrás</button>
+        <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+      </div>
+      <div class="view" id="view"></div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </main>
+
+  <script>
+    const quiz = [
+      {
+        tag: "Pregunta 01 / 04",
+        q: "¿Cuándo nos vimos por primera vez?",
+        imageSrc: "couple.jpeg",
+        imageAlt: "Nosotros",
+        options: ["14 de febrero de 2024", "22 de febrero de 2024", "3 de marzo de 2024"],
+        correct: [1],
+        hint: "Casi... fue a finales de febrero de 2024."
+      },
+      {
+        tag: "Pregunta 02 / 04",
+        q: "¿En cuántos países hemos estado?",
+        slides: [
+          { src: "puente-luis-I-porto.jpg", label: "Oporto" },
+          { src: "helsinki.webp", label: "Helsinki" },
+          { src: "estocolmo.jpeg", label: "Estocolmo" }
+        ],
+        options: ["2 países", "3 países", "4 países"],
+        correct: [2],
+        hint: "Suma Portugal, España, Finlandia y Suecia."
+      },
+      {
+        tag: "Pregunta 03 / 04",
+        q: "¿En qué deporte sabes que no me puedes ganar porque te noqueo?",
+        videoSrc: "box.mp4",
+        options: ["Pádel", "Boxeo", "Fútbol"],
+        correct: [1],
+        hint: "Guantes arriba y guardia alta..."
+      },
+      {
+        tag: "Pregunta 04 / 04",
+        q: "¿Tienes que renovar el pasaporte?",
+        catSrc: "pasaporte.webp",
+        options: ["Sí", "No"],
+        correct: [0, 1],
+        hint: ""
+      }
+    ];
+
+    const TOTAL_STEPS = 6;
+    let step = 0;
+    const answers = {};
+    let slideTimers = [];
+    let confettiRaf = null;
+
+    const view = document.getElementById("view");
+    const bar = document.getElementById("bar");
+    const backBtn = document.getElementById("backBtn");
+    const feedback = document.getElementById("feedback");
+
+    function clearSlides() {
+      slideTimers.forEach(t => clearTimeout(t));
+      slideTimers = [];
+    }
+
+    function setProgress(currentStep) {
+      bar.style.width = `${Math.min(100, Math.round((currentStep / TOTAL_STEPS) * 100))}%`;
+    }
+
+    function launchConfetti() {
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#e6c675", "#fbf6ea", "#d96b6b", "#7fb3d5", "#58d68d"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.45,
+        w: 7 + Math.random() * 6,
+        h: 11 + Math.random() * 8,
+        vy: 2.6 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 2.8,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 190) {
+          confettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiRaf = null;
+        }
+      }
+      tick();
+    }
+
+    function startCountrySlideshow(slides) {
+      clearSlides();
+      const box = document.getElementById("slideshowBox");
+      if (!box) return;
+      box.innerHTML = `<span class="slide-caption">Preparando recuerdos...</span>`;
+
+      const showAt = (i) => {
+        if (i >= slides.length) {
+          box.innerHTML = `
+            <div style="text-align:center;">
+              <p style="margin:0 0 6px;font-size:.88rem;">Ya pasaron las pistas...</p>
+              <button class="replay-link" onclick="replaySlides()">Ver fotos otra vez</button>
+            </div>
+          `;
+          return;
+        }
+        const s = slides[i];
+        box.innerHTML = `
+          <img class="slide-img" id="slideImg" src="${s.src}" alt="${s.label}" />
+          <span class="slide-caption">${s.label}</span>
+        `;
+        const img = document.getElementById("slideImg");
+        requestAnimationFrame(() => img.classList.add("show"));
+
+        slideTimers.push(setTimeout(() => img.classList.remove("show"), 1550));
+        slideTimers.push(setTimeout(() => showAt(i + 1), 2000));
+      };
+
+      showAt(0);
+    }
+
+    function replaySlides() {
+      startCountrySlideshow(quiz[1].slides);
+    }
+
+    function render() {
+      clearSlides();
+      feedback.textContent = "";
+      setProgress(step);
+      backBtn.disabled = step === 0;
+
+      view.style.animation = "none";
+      void view.offsetWidth;
+      view.style.animation = "cozyIn .35s ease";
+
+      if (step === 0) {
+        view.innerHTML = `
+          <div class="tag">Modo navideño activado</div>
+          <h1>¡Oye tú! O respondes como toca o te quedas sin regalo de Navidad... Puedo ser tu SugarPapiNoel o tu Grinch</h1>
+          <div class="duo-photos">
+            <div class="photo-card">
+              <img class="pos-sugar" src="SugarPapiNoel.jpeg" alt="SugarPapiNoel" />
+              <span>SugarPapiNoel</span>
+            </div>
+            <div class="photo-card">
+              <img class="pos-grinch" src="grinch.jpg" alt="El Grinch" />
+              <span>El Grinch</span>
+            </div>
+          </div>
+          <button class="primary" onclick="next()">Empezar el reto</button>
+        `;
+        return;
+      }
+
+      if (step >= 1 && step <= quiz.length) {
+        const qIndex = step - 1;
+        const item = quiz[qIndex];
+        let mediaHtml = "";
+        if (item.imageSrc) {
+          mediaHtml = `<div class="couple-frame"><img src="${item.imageSrc}" alt="${item.imageAlt}" /></div>`;
+        }
+        if (item.slides) {
+          mediaHtml = `<div class="slideshow-box" id="slideshowBox"></div>`;
+        }
+
+        view.innerHTML = `
+          <div class="tag">${item.tag}</div>
+          <h2>${item.q}</h2>
+          ${mediaHtml}
+          <div class="options" id="opts"></div>
+          ${item.catSrc ? `<div class="cat-below-right"><img src="${item.catSrc}" alt="Gato pasaporte" /></div>` : ""}
+          ${item.videoSrc ? `
+            <div class="video-frame">
+              <video id="boxVideo" src="${item.videoSrc}" controls playsinline muted autoplay loop preload="metadata"></video>
+            </div>
+          ` : ""}
+        `;
+
+        if (item.slides) startCountrySlideshow(item.slides);
+
+        const vid = document.getElementById("boxVideo");
+        if (vid) {
+          vid.play().catch(() => {});
+          vid.addEventListener("error", () => {
+            feedback.textContent = "No se ha podido cargar box.mp4 (revisa que esté en la carpeta y sea H.264/MP4).";
+          });
+        }
+
+        const opts = document.getElementById("opts");
+        const savedPick = answers[qIndex];
+
+        item.options.forEach((label, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt" + (savedPick === idx ? " selected" : "");
+          btn.innerHTML = `<span>${label}</span><span style="opacity:.55">→</span>`;
+          btn.onclick = () => {
+            if (item.correct.includes(idx)) {
+              answers[qIndex] = idx;
+              next();
+            } else {
+              feedback.textContent = item.hint;
+              btn.classList.add("shake");
+              setTimeout(() => btn.classList.remove("shake"), 300);
+            }
+          };
+          opts.appendChild(btn);
+        });
+        return;
+      }
+
+      if (step === 5) {
+        view.innerHTML = `
+          <div class="tag">Reserva confirmada</div>
+          <h2>¡Nos vamos de escapada!</h2>
+          <div class="ticket">
+            <img src="castellon.png" alt="Casa en ruinas en Castellón" />
+            <strong>Airbnb rural en Castellón</strong>
+            <p>Casita con encanto rústico, brisa del interior y cero filtros.</p>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="primary" onclick="next()">Ver detalle del Airbnb</button>
+          </div>
+        `;
+        return;
+      }
+
+      view.innerHTML = `
+        <div class="tag">Plot twist</div>
+        <h2>¡Mentira, a Londres!</h2>
+        <p style="color:var(--cream);font-size:1.08rem;font-weight:700;">
+          ¿Quieres venir a Londres conmigo?
+        </p>
+        <div class="arena" id="arena">
+          <button class="primary" id="yesBtn">¡Sí, claro!</button>
+          <button id="noBtn">No</button>
+        </div>
+        <div class="postal-wrap" id="postalBox">
+          <img class="postal" src="nos-vamos.jpeg" alt="Postal de Londres" />
+          <div class="meta">19–21 MAR · IDA 10:00 AM · VUELTA 06:00 AM</div>
+        </div>
+      `;
+
+      const arena = document.getElementById("arena");
+      const noBtn = document.getElementById("noBtn");
+      const postalBox = document.getElementById("postalBox");
+      const phrases = ["¡Casi!", "Ni lo intentes", "Error 404", "Nope", "Vuelve a probar"];
+      let dodges = 0;
+
+      function dodge(e) {
+        if (e) e.preventDefault();
+        const maxX = Math.max(10, arena.clientWidth - noBtn.offsetWidth - 10);
+        const maxY = Math.max(10, arena.clientHeight - noBtn.offsetHeight - 10);
+        noBtn.style.left = `${Math.floor(Math.random() * maxX)}px`;
+        noBtn.style.top = `${Math.floor(Math.random() * maxY)}px`;
+        noBtn.style.right = "auto";
+        noBtn.style.bottom = "auto";
+        noBtn.style.transform = `rotate(${(Math.random() - 0.5) * 14}deg)`;
+        noBtn.textContent = phrases[dodges % phrases.length];
+        dodges++;
+      }
+
+      noBtn.addEventListener("pointerenter", dodge);
+      noBtn.addEventListener("pointerdown", dodge);
+      noBtn.addEventListener("click", dodge);
+
+      document.getElementById("yesBtn").addEventListener("click", () => {
+        setProgress(TOTAL_STEPS);
+        arena.style.display = "none";
+        feedback.textContent = "¡Maletas listas! Aquí tienes tu vale:";
+        postalBox.style.display = "block";
+        launchConfetti();
+      });
+    }
+
+    function next() {
+      if (step < TOTAL_STEPS) {
+        step++;
+        render();
+      }
+    }
+
+    function back() {
+      if (step > 0) {
+        step--;
+        render();
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
